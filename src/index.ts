@@ -73,11 +73,11 @@ export class MyMCP extends McpAgent {
 			}),
 		);
 
-		// Contact info
+		// Contact info & business links
 		this.server.registerTool(
 			"get_contact",
 			{
-				description: "Returns contact information and links for Hugo Luna",
+				description: "Returns contact information, business listings, and professional links for Hugo Luna",
 				inputSchema: {},
 			},
 			async () => ({
@@ -86,15 +86,20 @@ export class MyMCP extends McpAgent {
 						type: "text",
 						text: JSON.stringify({
 							name: "Hugo Luna",
-							role: "AI Systems Architect & Software Engineer",
-							location: "Irving/Dallas, TX",
-							github: "https://github.com/Shinydude100",
+							role: "Systems Engineer & AI Infrastructure Architect",
+							location: "Irving / Dallas, TX",
+							business_name: "Hugo's DFW Tech Support & PC Builds",
 							website: "https://daca.me",
+							github: "https://github.com/Shinydude100",
+							linkedin: "https://www.linkedin.com/in/hugoaluna",
+							google_maps: "https://maps.app.goo.gl/3ust8xsHGGhjncHv5",
+							email: "hugo.luna.sec@gmail.com",
 							sections: {
-								core_expertise: "#CORE_EXPERTISE",
-								bespoke_compute: "#BESPOKE_COMPUTE",
-								sys_automation: "#SYS_AUTOMATION",
-								track_record: "#CONTACT_INIT",
+								core_expertise: "#services",
+								bespoke_compute: "#pc-builds",
+								sys_automation: "#tools",
+								track_record: "#about",
+								contact_init: "#contact",
 							},
 						}),
 					},
