@@ -94,8 +94,7 @@ export class MyMCP extends McpAgent {
 								core_expertise: "#CORE_EXPERTISE",
 								bespoke_compute: "#BESPOKE_COMPUTE",
 								sys_automation: "#SYS_AUTOMATION",
-								track_record: "#TRACK_RECORD",
-								contact_init: "#CONTACT_INIT",
+								track_record: "#CONTACT_INIT",
 							},
 						}),
 					},
@@ -134,6 +133,54 @@ export class MyMCP extends McpAgent {
 				};
 			},
 		);
+
+		// Track record and project history
+		this.server.registerTool(
+			"get_track_record",
+			{
+				description: "Returns Hugo Luna's track record including DaedalusX64, zero-trust deployments, and infrastructure projects",
+				inputSchema: {},
+			},
+			async () => ({
+				content: [
+					{
+						type: "text",
+						text: JSON.stringify({
+							projects: [
+								{
+									name: "DaedalusX64",
+									role: "Founder & Lead Developer",
+									description: "Started at age 16, grew to millions of downloads — a PlayStation 2 emulator demonstrating deep systems programming, MIPS-to-x86 dynamic recompilation, and low-level hardware emulation",
+									impact: "Millions of downloads, active community, recognized in emulation community",
+									technologies: ["C++", "x86 Assembly", "MIPS", "Dynamic Recompilation", "Win32 API"],
+								},
+								{
+									name: "Zero-Trust Network Deployment",
+									role: "Systems Infrastructure Lead",
+									description: "Designed and deployed zero-trust network architecture with 170+ enterprise network nodes across the DFW Metroplex",
+									impact: "Reduced attack surface, eliminated lateral movement, enforced endpoint verification",
+									technologies: ["Zero Trust", "Network Segmentation", "Endpoint Security", "Identity-Based Access"],
+								},
+								{
+									name: "daca.me Agent-Native Platform",
+									role: "AI Systems Architect",
+									description: "Built a live MCP server on Cloudflare Workers with 7 machine-readable discovery surfaces, achieving 10/10 AI agent readiness — a real, functional agent-native infrastructure using free-tier tooling",
+									impact: "10/10 Gemini Spark audit, 9.5/10 ChatGPT audit, live MCP server with 6 tools",
+									technologies: ["Cloudflare Workers", "MCP", "TypeScript", "GitHub Pages", "Schema.org", "JSON-LD"],
+								},
+								{
+									name: "High-Throughput Workstation Builds",
+									role: "Systems Engineer",
+									description: "Spec'd and configured bare-metal workstations for compute-intensive workloads including media processing, compilation, and virtualization",
+									impact: "Optimized thermal, power, and performance profiles for sustained workloads",
+									technologies: ["Hardware Engineering", "Thermal Design", "BIOS Tuning", "Virtualization"],
+								},
+							],
+						}),
+					},
+				],
+			}),
+		);
 	}
 }
 
@@ -143,6 +190,47 @@ export default {
 
 		if (url.pathname === "/mcp") {
 			return MyMCP.serve("/mcp").fetch(request, env, ctx);
+		}
+
+		// Real edge telemetry endpoint
+		if (url.pathname === "/api/telemetry") {
+			const cf = request.cf as Record<string, unknown> | undefined;
+			const headers = request.headers;
+
+			const telemetry = {
+				timestamp: new Date().toISOString(),
+				ray: headers.get("cf-ray") || "unknown",
+				colo: cf?.colo || "unknown",
+				country: cf?.country || "unknown",
+				city: cf?.city || "unknown",
+				region: cf?.region || "unknown",
+				latitude: cf?.latitude || "unknown",
+				longitude: cf?.longitude || "unknown",
+				timezone: cf?.timezone || "unknown",
+				tlsVersion: headers.get("tls-version") || "unknown",
+				tlsCipher: headers.get("tls-cipher") || "unknown",
+				httpProtocol: headers.get("server-protocol") || "unknown",
+				asn: cf?.asn || "unknown",
+				asOrganization: cf?.asOrganization || "unknown",
+				browser: cf?.browser || "unknown",
+				os: cf?.os || "unknown",
+				platform: cf?.platform || "unknown",
+				mobile: cf?.mobile || false,
+				edge: "cloudflare",
+				worker: "remote-mcp-server",
+				status: "operational",
+			};
+
+			return new Response(JSON.stringify(telemetry, null, 2), {
+				status: 200,
+				headers: {
+					"Content-Type": "application/json",
+					"Access-Control-Allow-Origin": "*",
+					"Access-Control-Allow-Methods": "GET, OPTIONS",
+					"Access-Control-Allow-Headers": "Content-Type, Accept",
+					"Cache-Control": "no-store",
+				},
+			});
 		}
 
 		return new Response("Not found", { status: 404 });
