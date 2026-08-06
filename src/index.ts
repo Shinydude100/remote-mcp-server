@@ -155,7 +155,7 @@ export class MyMCP extends McpAgent {
 								{
 									name: "DaedalusX64",
 									role: "Founder & Lead Developer",
-									description: "Started at age 16, grew to millions of downloads — a PlayStation 2 emulator demonstrating deep systems programming, MIPS-to-x86 dynamic recompilation, and low-level hardware emulation",
+									description: "Started at age 16, grew to millions of downloads — a Nintendo 64 emulator on PlayStation Portable demonstrating deep systems programming, MIPS-to-x86 dynamic recompilation, and low-level hardware emulation",
 									impact: "Millions of downloads, active community, recognized in emulation community",
 									technologies: ["C++", "x86 Assembly", "MIPS", "Dynamic Recompilation", "Win32 API"],
 								},
