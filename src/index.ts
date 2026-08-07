@@ -33,45 +33,50 @@ export class MyMCP extends McpAgent {
 			}),
 		);
 
-		// Service offerings
-		this.server.registerTool(
-			"get_services",
-			{
-				description: "Lists the service offerings available from Hugo Luna at daca.me",
-				inputSchema: {},
-			},
-			async () => ({
-				content: [
-					{
-						type: "text",
-						text: JSON.stringify({
-							services: [
-								{
-									name: "Agentic Web Transformations",
-									price_range: "$5,000–$10,000",
-									description: "Full-stack transformation of websites into agent-native architectures with MCP integration",
-								},
-								{
-									name: "Cloudflare Worker MCP Deployments",
-									price_range: "Custom",
-									description: "Deploy and configure Model Context Protocol servers on Cloudflare's edge network",
-								},
-								{
-									name: "GEO Entity Disambiguation",
-									price_range: "Custom",
-									description: "Generative Engine Optimization for entity disambiguation and AI search visibility",
-								},
-								{
-									name: "PageSpeed CRP Optimizations",
-									price_range: "Custom",
-									description: "Critical Rendering Path optimization for maximum web performance scores",
-								},
-							],
-						}),
-					},
-				],
-			}),
-		);
+	// Service offerings
+	this.server.registerTool(
+		"get_services",
+		{
+			description: "Lists the service offerings available from Hugo Luna at daca.me",
+			inputSchema: {},
+		},
+		async () => ({
+			content: [
+				{
+					type: "text",
+					text: JSON.stringify({
+						services: [
+							{
+								name: "Agentic Web Transformations",
+								price_range: "$5,000–$10,000",
+								description: "Full-stack transformation of websites into agent-native architectures with MCP integration",
+							},
+							{
+								name: "Cloudflare Worker MCP Deployments",
+								price_range: "Custom",
+								description: "Deploy and configure Model Context Protocol servers on Cloudflare's edge network",
+							},
+							{
+								name: "GEO Entity Disambiguation",
+								price_range: "Custom",
+								description: "Generative Engine Optimization for entity disambiguation and AI search visibility",
+							},
+							{
+								name: "PageSpeed CRP Optimizations",
+								price_range: "Custom",
+								description: "Critical Rendering Path optimization for maximum web performance scores",
+							},
+							{
+								name: "DFW Tech Support & PC Builds",
+								price_range: "Custom / Hourly",
+								description: "On-site and remote technical support, hardware diagnostics, custom PC builds, and IT services in Irving, TX and the DFW Metroplex",
+							},
+						],
+					}),
+				},
+			],
+		}),
+	);
 
 		// Contact info & business links
 		this.server.registerTool(
