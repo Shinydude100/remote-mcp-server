@@ -185,6 +185,122 @@ export class MyMCP extends McpAgent {
 					},
 				],
 			}),
+				);
+
+		// Availability status
+		this.server.registerTool(
+			"get_availability",
+			{
+				description: "Returns Hugo Luna's current availability for new projects and response times",
+				inputSchema: {},
+			},
+			async () => ({
+				content: [
+					{
+						type: "text",
+						text: JSON.stringify({
+							accepting_new_clients: true,
+							average_response_time: "24-48 hours",
+							current_capacity: "Part-time / Evenings",
+							preferred_contact: "hugo.luna.sec@gmail.com",
+							location: "Dallas-Fort Worth, TX",
+							note: "Available for remote Cloudflare Worker / MCP consulting and local DFW IT support",
+						}),
+					},
+				],
+			}),
+		);
+
+		// Parameterized case study lookup
+		this.server.registerTool(
+			"get_case_study",
+			{
+				description: "Returns detailed case study for a specific project by name. Valid options: DaedalusX64, Zero-Trust, daca.me, Workstations",
+				inputSchema: {
+					project_name: z.string().describe("Project name: DaedalusX64, Zero-Trust, daca.me, or Workstations"),
+				},
+			},
+			async ({ project_name }) => {
+				const studies: Record<string, object> = {
+					"DaedalusX64": {
+						name: "DaedalusX64",
+						role: "Co-lead & Reverse Engineer",
+						period: "2007-2012",
+						description: "Open-source Nintendo 64 emulator for the Sony PSP. Took over development after original author (StrmnNrmn) departed, formed a team of 4 contributors, and reverse-engineered N64 color combiner equations into PSP Graphical Unit (GU) hardware instructions.",
+						key_technical_work: [
+							"Reverse-engineered N64 RSP color combiner equations and translated to PSP GU blend modes",
+							"Wrote HLE microcode patches for game-specific rendering (Zelda OOT, Super Smash Bros)",
+							"Authored build documentation and MinPSPw toolchain guides for community contributors",
+						],
+						impact: "Millions of downloads, forked to Nintendo 3DS and PS Vita",
+						technologies: ["C++", "PSP GU", "HLE Microcode", "MinPSPw", "Visual C++ 2008"],
+						url: "https://github.com/Shinydude100/DaedalusX64",
+					},
+					"Zero-Trust": {
+						name: "Zero-Trust Network Deployment",
+						role: "Systems & Infrastructure Specialist",
+						description: "Designed and managed endpoint hardening and device lifecycle for 170+ physical display nodes across a large-scale facility.",
+						key_technical_work: [
+							"Migrated legacy Windows Surface tablets and PC sticks to Ubuntu Linux 24.04 kiosk environments",
+							"Configured Android Samsung tablets in locked-down kiosk mode with automated media loops",
+							"Implemented endpoint security updates and assisted with network troubleshooting",
+						],
+						impact: "Improved security posture and operational stability across 170+ devices",
+						technologies: ["Ubuntu Linux 24.04", "Android Kiosk Mode", "VLC", "Endpoint Hardening"],
+					},
+					"daca.me": {
+						name: "daca.me Agent-Native Platform",
+						role: "AI Systems Architect",
+						period: "2026",
+						description: "Built a live Model Context Protocol (MCP) server on Cloudflare Workers with 8 custom tools for AI agent consumption. Implemented 7 machine-readable discovery surfaces scoring 10/10 on independent AI readiness audits.",
+						key_technical_work: [
+							"Deployed live MCP server using Streamable HTTP transport on Cloudflare Workers",
+							"Implemented 7 discovery surfaces: robots.txt, sitemap.xml, llms.txt, MCP server card, agent card, MCP manifest, JSON-LD schema",
+							"Built real-time edge telemetry endpoint returning visitor connection data from Cloudflare request headers",
+							"Configured Transform Rules for Content-Type overrides and Markdown negotiation",
+						],
+						impact: "10/10 Gemini Spark audit, 9.5/10 ChatGPT audit, fully functional agent-native infrastructure on $0/month",
+						technologies: ["Cloudflare Workers", "MCP", "TypeScript", "GitHub Pages", "JSON-LD", "Schema.org"],
+						url: "https://daca.me",
+					},
+					"Workstations": {
+						name: "High-Throughput Workstation Builds",
+						role: "Systems Engineer",
+						description: "Spec'd and configured bare-metal workstations for compute-intensive workloads including media processing, compilation, and virtualization.",
+						key_technical_work: [
+							"Optimized thermal, power, and performance profiles for sustained workloads",
+							"Configured BIOS tuning and hardware selection for media encoding pipelines",
+							"Deployed virtualization environments for development and testing",
+						],
+						impact: "Optimized thermal, power, and performance profiles for sustained workloads",
+						technologies: ["Hardware Engineering", "Thermal Design", "BIOS Tuning", "Virtualization", "DaVinci Resolve"],
+					},
+				};
+
+				const key = Object.keys(studies).find(
+					(k) => k.toLowerCase() === project_name.toLowerCase()
+				);
+
+				if (!key) {
+					return {
+						content: [
+							{
+								type: "text",
+								text: `Project not found. Valid options: ${Object.keys(studies).join(", ")}`,
+							},
+						],
+					};
+				}
+
+				return {
+					content: [
+						{
+							type: "text",
+							text: JSON.stringify(studies[key], null, 2),
+						},
+					],
+				};
+			},
 		);
 	}
 }
