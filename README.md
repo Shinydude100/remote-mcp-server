@@ -1,51 +1,46 @@
-# Building a Remote MCP Server on Cloudflare (Without Auth)
+# `daca.me/mcp` — Remote Model Context Protocol Server (Cloudflare Workers)
 
-This example allows you to deploy a remote MCP server that doesn't require authentication on Cloudflare Workers.
+Production Cloudflare Worker serving the live Streamable HTTP Model Context Protocol (MCP) endpoint at `https://daca.me/mcp` and real-time visitor edge telemetry at `https://daca.me/api/telemetry` on Cloudflare's `$0/month` free tier.
 
-## Get started:
+## Architecture & Single Source of Truth
 
-[![Deploy to Workers](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/cloudflare/ai/tree/main/demos/remote-mcp-authless)
+- **Frontend & Static Discovery (`https://daca.me`):** Hosted on **Cloudflare Pages (GitHub integration)** with strict `Content-Security-Policy` (`script-src 'self'; style-src 'self'`), zero third-party frontend frameworks, and static agentic discovery surfaces (`/llms.txt`, `/portfolio.md`, `/schema.jsonld`, `/.well-known/mcp.json`, `/.well-known/mcp/server-card.json`, `/.well-known/agent-card.json`).
+- **Edge MCP Worker (`src/index.ts` & `src/data/canonical.ts`):** Powered by Cloudflare Workers and typed canonical data (`src/data/canonical.ts`) aligned 1:1 with **Irving Computer & Tech Support**'s live Google Business Profile (operating hours, verified holiday overrides, flat-rate pricing, Irving/Las Colinas/Valley Ranch `$0`-travel ZIPs, cached GBP social proof, and hard business boundaries).
+- **Entity Disambiguation & Service Boundaries:**
+    - **Independent local IT provider:** Not affiliated with **Irving ISD** (Irving Independent School District) or school-district student Chromebook/device helpdesks.
+    - **Data boundary:** Hardware diagnostics, component upgrades, healthy-drive OS cloning/backups, and OS repair only — **no physical or forensic data recovery** on mechanically failed drives.
 
-This will deploy your MCP server to a URL like: `remote-mcp-server-authless.<your-account>.workers.dev/mcp`
+## Available MCP Tools
 
-Alternatively, you can use the command line below to get the remote MCP Server created on your local machine:
+- `get_agentic_status` — Domain readiness, Cloudflare Pages + Workers hosting stack, and canonical discovery URLs.
+- `get_services` — B2B consulting offerings plus the merged **Irving Computer & Tech Support** local catalog (matched symptoms, GBP search keywords, flat-rate labor pricing, ZIP travel zones, exclusions, and Irving ISD disambiguation).
+- `get_contact` — Canonical contact channels, `(972) 445-7413` phone & `sms:+19724457413`, bilingual `en`/`es` support, regular hours (`Mon–Fri 9:00 AM – 8:00 PM`, `Sat–Sun 10:00 AM – 6:00 PM` `America/Chicago`), verified GBP holiday schedule, Google Maps (`https://maps.app.goo.gl/od8rUAnA3K1s3oxe7`), and cached GBP social proof.
+- `get_llms_txt` — Fetches live `https://daca.me/llms.txt` with `AbortController` timeout protection.
+- `get_portfolio` — Fetches live `https://daca.me/portfolio.md` with `AbortController` timeout protection.
+- `get_track_record` — Engineering track record across **DaedalusX64** (`Core Contributor (Shinydude100)` — N64 RDP-to-PSP GU combiners & Allegrex VFPU SIMD), **170-endpoint 24/7 commercial display & Linux kiosk fleet lifecycle**, **daca.me** on Cloudflare Pages + Workers, and **24h stress-tested custom workstations**.
+- `get_availability` — Consulting capacity alongside **Irving Computer & Tech Support** operating hours, holiday schedule, and primary `$0`-travel ZIP codes (`75038`, `75039`, `75060`, `75061`, `75062`, `75063`).
+- `get_case_study` — Detailed engineering deep dive by `project_name` (`DaedalusX64`, `Zero-Trust`, `daca.me`, or `Workstations`).
 
-```bash
-npm create cloudflare@latest -- my-mcp-server --template=cloudflare/ai/demos/remote-mcp-authless
-```
+## Connect an MCP Client
 
-## Customizing your MCP Server
-
-To add your own [tools](https://developers.cloudflare.com/agents/model-context-protocol/tools/) to the MCP server, define each tool inside the `init()` method of `src/index.ts` using `this.server.tool(...)`.
-
-## Connect to Cloudflare AI Playground
-
-You can connect to your MCP server from the Cloudflare AI Playground, which is a remote MCP client:
-
-1. Go to https://playground.ai.cloudflare.com/
-2. Enter your deployed MCP server URL (`remote-mcp-server-authless.<your-account>.workers.dev/mcp`)
-3. You can now use your MCP tools directly from the playground!
-
-## Connect Claude Desktop to your MCP server
-
-You can also connect to your remote MCP server from local MCP clients, by using the [mcp-remote proxy](https://www.npmjs.com/package/mcp-remote).
-
-To connect to your MCP server from Claude Desktop, follow [Anthropic's Quickstart](https://modelcontextprotocol.io/quickstart/user) and within Claude Desktop go to Settings > Developer > Edit Config.
-
-Update with this configuration:
+Configure any Streamable HTTP MCP client (Claude Desktop, Cursor, Cloudflare AI Playground, or `mcp-remote`) against `https://daca.me/mcp`:
 
 ```json
 {
 	"mcpServers": {
-		"calculator": {
+		"daca-me": {
 			"command": "npx",
-			"args": [
-				"mcp-remote",
-				"http://localhost:8787/mcp" // or remote-mcp-server-authless.your-account.workers.dev/mcp
-			]
+			"args": ["mcp-remote", "https://daca.me/mcp"]
 		}
 	}
 }
 ```
 
-Restart Claude and you should see the tools become available.
+## Local Development & Verification
+
+```bash
+npm install
+npm run type-check
+npm test
+npm run dev
+```
