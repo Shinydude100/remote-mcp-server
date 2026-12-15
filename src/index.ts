@@ -10,11 +10,35 @@ import {
 	buildTrackRecordPayload,
 	fetchCanonicalTextSurface,
 } from "./tools/phase1.js";
+import {
+	CheckBookingStatusInputSchema,
+	CheckSlotsInputSchema,
+	CreateBookingInputSchema,
+	EstimateQuoteInputSchema,
+	checkBookingStatus,
+	checkIrvingSupportSlots,
+	createBookingRequest,
+	estimateIrvingRepairQuote,
+} from "./tools/phase2.js";
 
-export class MyMCP extends McpAgent {
+function extractClientIp(extra?: {
+	requestInfo?: { headers?: Record<string, string | string[] | undefined> };
+}): string {
+	const headers = extra?.requestInfo?.headers;
+	if (!headers) return "anonymous";
+	const cfIp = headers["cf-connecting-ip"];
+	if (typeof cfIp === "string" && cfIp.trim()) return cfIp.trim();
+	const xff = headers["x-forwarded-for"];
+	if (typeof xff === "string" && xff.trim()) {
+		return xff.split(",")[0].trim();
+	}
+	return "anonymous";
+}
+
+export class MyMCP extends McpAgent<Env> {
 	server = new McpServer({
 		name: "daca-mcp-server",
-		version: "1.1.0",
+		version: "1.2.0",
 	});
 
 	async init() {
@@ -22,7 +46,7 @@ export class MyMCP extends McpAgent {
 			"get_agentic_status",
 			{
 				description:
-					"Returns the agentic readiness status, Cloudflare Pages + Workers stack, and discovery surfaces of daca.me",
+					"Returns the agentic readiness status, Cloudflare Pages + Workers + D1 stack, and discovery surfaces of daca.me",
 				inputSchema: {},
 			},
 			async () => ({
@@ -158,6 +182,108 @@ export class MyMCP extends McpAgent {
 						{
 							type: "text",
 							text: JSON.stringify(result.study, null, 2),
+						},
+					],
+				};
+			},
+		);
+
+		// =========================================================================
+		// Phase 2: Live D1 & Calendar Transactional MCP Tools (Irving Computer & Tech Support)
+		// =========================================================================
+
+		this.server.registerTool(
+			"check_irving_support_slots",
+			{
+				description:
+					"Queries live Cloudflare D1 bookings and GBP holiday blackout_dates in America/Chicago (up to 14 days) and returns concrete slot_ids plus (972) 445-7413 call/SMS fallback",
+				inputSchema: CheckSlotsInputSchema,
+			},
+			async (args) => {
+				const payload = await checkIrvingSupportSlots(this.env?.DB, args);
+				return {
+					isError: !payload.ok,
+					content: [
+						{
+							type: "text",
+							text: JSON.stringify(payload, null, 2),
+						},
+					],
+				};
+			},
+		);
+
+		this.server.registerTool(
+			"estimate_irving_repair_quote",
+			{
+				description:
+					"Computes flat-rate labor, Irving/Las Colinas/Valley Ranch ($0) vs. extended DFW (+$20) travel fees, and optional same-day priority (+$30), while rejecting physical/forensic data recovery and Irving ISD requests",
+				inputSchema: EstimateQuoteInputSchema,
+			},
+			async (args) => {
+				const payload = estimateIrvingRepairQuote(args);
+				return {
+					isError: !payload.eligible,
+					content: [
+						{
+							type: "text",
+							text: JSON.stringify(payload, null, 2),
+						},
+					],
+				};
+			},
+		);
+
+		this.server.registerTool(
+			"create_booking_request",
+			{
+				description:
+					"Validates slot availability, ZIP zone, and business boundaries, records a PENDING appointment hold in Cloudflare D1, dispatches the Google Calendar notification webhook, and returns an opaque booking_handle",
+				inputSchema: CreateBookingInputSchema,
+			},
+			async (args, extra) => {
+				const payload = await createBookingRequest(
+					{
+						db: this.env?.DB,
+						calendarWebhookUrl: this.env?.CALENDAR_WEBHOOK_URL,
+						clientIp: extractClientIp(
+							extra as {
+								requestInfo?: {
+									headers?: Record<string, string | string[] | undefined>;
+								};
+							},
+						),
+						waitUntil: (promise) => this.ctx.waitUntil(promise),
+					},
+					args,
+				);
+				return {
+					isError: !payload.created,
+					content: [
+						{
+							type: "text",
+							text: JSON.stringify(payload, null, 2),
+						},
+					],
+				};
+			},
+		);
+
+		this.server.registerTool(
+			"check_booking_status",
+			{
+				description:
+					"Looks up sanitized appointment hold status, time window, and service summary by opaque booking_handle with zero customer PII exposure",
+				inputSchema: CheckBookingStatusInputSchema,
+			},
+			async (args) => {
+				const payload = await checkBookingStatus(this.env?.DB, args);
+				return {
+					isError: !payload.found,
+					content: [
+						{
+							type: "text",
+							text: JSON.stringify(payload, null, 2),
 						},
 					],
 				};

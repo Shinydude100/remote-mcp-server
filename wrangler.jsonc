@@ -1,5 +1,5 @@
 /**
- * For more details on how to configure Wrangler, refer to:
+ * Wrangler Configuration — daca.me/mcp (Cloudflare Worker + D1 daca-crm)
  * https://developers.cloudflare.com/workers/wrangler/configuration/
  */
 {
@@ -22,6 +22,14 @@
 			},
 		],
 	},
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "daca-crm",
+			"database_id": "f9e43c8a-ba37-46ca-b3b1-f0fb6583401a",
+			"migrations_dir": "migrations",
+		},
+	],
 	"observability": {
 		"enabled": true,
 	},

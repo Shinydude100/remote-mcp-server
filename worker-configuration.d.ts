@@ -2,9 +2,11 @@
 // Runtime types generated with workerd@1.20250317.0 2025-03-10
 declare namespace Cloudflare {
 	interface Env {
-		OAUTH_KV: KVNamespace;
+		DB: D1Database;
+		CALENDAR_WEBHOOK_URL?: string;
+		OAUTH_KV?: KVNamespace;
 		MCP_OBJECT: DurableObjectNamespace<import("./src/index").MyMCP>;
-		ASSETS: Fetcher;
+		ASSETS?: Fetcher;
 	}
 }
 interface Env extends Cloudflare.Env {}
