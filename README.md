@@ -30,6 +30,10 @@ Production Cloudflare Worker serving the live Streamable HTTP Model Context Prot
 - `create_booking_request` — Enforces Zod input validation, SHA-256 hashed per-IP rate limiting, and server-side slot/boundary re-validation; inserts a `PENDING` hold into D1 `appointments`, triggers `env.CALENDAR_WEBHOOK_URL`, and returns an unguessable 128-bit Web Crypto `booking_handle` (`bh_<32-hex>`).
 - `check_booking_status` — Returns sanitized appointment status, time window (`America/Chicago`), and service summary by `booking_handle` with zero customer PII exposure and zero sequential ID enumeration.
 
+### SSRF-Hardened Consulting Diagnostic Tool
+
+- `audit_agentic_readiness` — Live proof-of-work audit demonstrating Hugo Luna's `$5,000–$10,000` Agentic Web & Security Engineering offering against any prospect domain. Enforces HTTPS-only targets, rejects custom ports/userinfo, blocks loopback, RFC 1918, link-local (`169.254.0.0/16`, `fe80::/10`), IPv6 ULA (`fc00::/7`), CGNAT (`100.64.0.0/10`), and cloud metadata IPs (both literal and via DNS-over-HTTPS resolution), caps redirects at 3 hops (re-validating every hop), caps each fetch at 3.5s and 256 KB, and returns a 100-point JSON scorecard (`score`, `passed_checks`, `missing_surfaces`, `security_findings`, `recommended_consulting_tier`).
+
 ## Additive D1 Migrations (`daca-crm`)
 
 All migrations in `migrations/` are strictly additive (`CREATE TABLE IF NOT EXISTS` / `INSERT OR IGNORE`) and never drop or alter existing `clients` or `appointments` columns:

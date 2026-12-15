@@ -20,6 +20,7 @@ import {
 	createBookingRequest,
 	estimateIrvingRepairQuote,
 } from "./tools/phase2.js";
+import { AuditAgenticReadinessInputSchema, auditAgenticReadiness } from "./tools/phase3.js";
 
 function extractClientIp(extra?: {
 	requestInfo?: { headers?: Record<string, string | string[] | undefined> };
@@ -280,6 +281,40 @@ export class MyMCP extends McpAgent<Env> {
 				const payload = await checkBookingStatus(this.env?.DB, args);
 				return {
 					isError: !payload.found,
+					content: [
+						{
+							type: "text",
+							text: JSON.stringify(payload, null, 2),
+						},
+					],
+				};
+			},
+		);
+
+		// =========================================================================
+		// Phase 3: SSRF-Hardened Proof-of-Work Diagnostic Tool
+		// =========================================================================
+
+		this.server.registerTool(
+			"audit_agentic_readiness",
+			{
+				description:
+					"SSRF-hardened live diagnostic auditing any prospect domain across robots.txt, sitemap.xml, /llms.txt, /.well-known/mcp.json, /.well-known/mcp/server-card.json, /.well-known/agent-card.json, JSON-LD, Accept: text/markdown negotiation, and security headers (CSP, HSTS, COOP, X-Content-Type-Options)",
+				inputSchema: AuditAgenticReadinessInputSchema,
+			},
+			async (args, extra) => {
+				const payload = await auditAgenticReadiness(args, {
+					db: this.env?.DB,
+					clientIp: extractClientIp(
+						extra as {
+							requestInfo?: {
+								headers?: Record<string, string | string[] | undefined>;
+							};
+						},
+					),
+				});
+				return {
+					isError: !payload.ok,
 					content: [
 						{
 							type: "text",
