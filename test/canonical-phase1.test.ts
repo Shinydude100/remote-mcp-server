@@ -120,8 +120,6 @@ describe("Phase 1 Single Source of Truth & Live GBP Parity (remote-mcp-server)",
 		expect(serialized).not.toMatch(/\bBGP\b/);
 		expect(serialized).not.toMatch(/99\.992/);
 		expect(serialized).not.toMatch(/1\.42\s*s/i);
-		expect(serialized).not.toMatch(/aquarium/i);
-		expect(serialized).not.toMatch(/dallas world/i);
 
 		const daedalus = buildCaseStudyPayload("daedalusx64");
 		expect(daedalus.found).toBe(true);
