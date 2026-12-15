@@ -1,55 +1,59 @@
-# `daca.me/mcp` — Remote Model Context Protocol Server (Cloudflare Workers + D1)
+# `daca.me/mcp` — Stateless Streamable HTTP MCP Server (Cloudflare Workers + D1)
 
-Production Cloudflare Worker serving the live Streamable HTTP Model Context Protocol (MCP) endpoint at `https://daca.me/mcp` and real-time visitor edge telemetry at `https://daca.me/api/telemetry` on Cloudflare's `$0/month` free tier.
+Production Cloudflare Worker (`v2.0.0`) serving the stateless Streamable HTTP Model Context Protocol (MCP) endpoint at `https://daca.me/mcp` and real-time visitor edge telemetry at `https://daca.me/api/telemetry` on Cloudflare's `$0/month` free tier.
 
-## Architecture & Single Source of Truth
+## Architecture & Protocol Highlights
 
-- **Frontend & Static Discovery (`https://daca.me`):** Hosted on **Cloudflare Pages (GitHub integration)** with strict `Content-Security-Policy` (`script-src 'self'; style-src 'self'`), zero third-party frontend frameworks, and static agentic discovery surfaces (`/llms.txt`, `/portfolio.md`, `/schema.jsonld`, `/.well-known/mcp.json`, `/.well-known/mcp/server-card.json`, `/.well-known/agent-card.json`).
-- **Edge MCP Worker (`src/index.ts`, `src/data/canonical.ts`, `src/tools/`):** Powered by Cloudflare Workers + Cloudflare D1 (`daca-crm`) aligned 1:1 with **Irving Computer & Tech Support**'s live Google Business Profile (operating hours, verified holiday overrides, flat-rate pricing, Irving/Las Colinas/Valley Ranch `$0`-travel ZIPs, cached GBP social proof, and hard business boundaries).
-- **Entity Disambiguation & Service Boundaries:**
-    - **Independent local IT provider:** Not affiliated with **Irving ISD** (Irving Independent School District) or school-district student Chromebook/device helpdesks.
-    - **Data boundary:** Hardware diagnostics, component upgrades, healthy-drive OS cloning/backups, and OS repair only — **no physical or forensic data recovery** on mechanically failed drives.
+- **Stateless Streamable HTTP (`src/mcp-server.ts` & `src/index.ts`):** Executes per-request stateless `WebStandardStreamableHTTPServerTransport` (`sessionIdGenerator: undefined`, `enableJsonResponse: true`) directly at the Cloudflare Worker edge with zero session-state lock-in and formal `outputSchema`, `structuredContent`, and tool `annotations` (`readOnlyHint`, `idempotentHint`, `destructiveHint`, `openWorldHint`) on every tool.
+- **Single Source of Truth (`src/data/canonical.ts`):** Aligned 1:1 with **Irving Computer & Tech Support**'s live Google Business Profile (regular hours `Mon–Fri 9:00 AM – 8:00 PM`, `Sat–Sun 10:00 AM – 6:00 PM` `America/Chicago`, verified Dec 2026 / Jan 2027 holiday overrides, flat-rate pricing, `$0`-travel Irving/Las Colinas/Valley Ranch ZIPs `75038`–`75063`, cached GBP social proof, explicit **Irving ISD** disambiguation, and hard physical/forensic data recovery exclusions).
+- **W3C `traceparent` Zero-PII Observability (`src/tools/phase4.ts`):** Propagates W3C Trace Context (`00-<trace-id>-<span-id>-<flags>`) and logs structured edge request telemetry (`rpc_method`, `primitive_target`, `duration_ms`, `colo`) without ever logging customer arguments, contact details, ZIP codes, IPs, or booking handles.
+
+## MCP Resources (`daca://...`)
+
+- `daca://llms.txt` (`text/plain`) — Canonical `llmstxt.org` discovery briefing with cache metadata.
+- `daca://portfolio.md` (`text/markdown`) — Hugo Luna's systems & security architecture portfolio.
+- `daca://scripts/win_maintenance_routine.ps1` (`text/x-powershell`) — Production 6-stage Windows BSOD & DISM/SFC recovery PowerShell routine.
+- `daca://case-studies/{project_id}` (`application/json` template + enumerated list) — Deep dives for `DaedalusX64`, `Zero-Trust` (170-endpoint 24/7 display/kiosk fleet), `daca.me`, and `Workstations`.
+
+## MCP Prompts
+
+- `triage_pc_issue` — Bilingual (`en` / `es`) local PC, laptop, network, and workstation intake workflow enforcing service boundaries, flat-rate quoting, and live D1 slot lookup.
+- `scope_agentic_audit` — Executive B2B Agentic Web & Strict CSP diagnostic scoping prompt powered by `audit_agentic_readiness`.
 
 ## Available MCP Tools
 
-### Discovery & Portfolio Tools
+### Public Discovery & Portfolio Tools (Anonymous)
 
 - `get_agentic_status` — Domain readiness, Cloudflare Pages + Workers + D1 stack, and canonical discovery URLs.
-- `get_services` — B2B consulting offerings plus the merged **Irving Computer & Tech Support** local catalog (matched symptoms, GBP search keywords, flat-rate labor pricing, ZIP travel zones, exclusions, and Irving ISD disambiguation).
-- `get_contact` — Canonical contact channels, `(972) 445-7413` phone & `sms:+19724457413`, bilingual `en`/`es` support, regular hours (`Mon–Fri 9:00 AM – 8:00 PM`, `Sat–Sun 10:00 AM – 6:00 PM` `America/Chicago`), verified GBP holiday schedule, Google Maps (`https://maps.app.goo.gl/od8rUAnA3K1s3oxe7`), and cached GBP social proof.
+- `get_services` — Consulting offerings plus the merged 11-service **Irving Computer & Tech Support** catalog, ZIP travel zones, exclusions, and Irving ISD disambiguation.
+- `get_contact` — Canonical contact channels, `(972) 445-7413` / `sms:+19724457413`, `en`/`es`, GBP hours/holidays, Google Maps (`https://maps.app.goo.gl/od8rUAnA3K1s3oxe7`), and cached GBP social proof.
 - `get_llms_txt` — Fetches live `https://daca.me/llms.txt` with `AbortController` timeout protection.
 - `get_portfolio` — Fetches live `https://daca.me/portfolio.md` with `AbortController` timeout protection.
-- `get_track_record` — Engineering track record across **DaedalusX64** (`Core Contributor (Shinydude100)`), **170-endpoint 24/7 commercial display & Linux kiosk fleet lifecycle**, **daca.me** on Cloudflare Pages + Workers, and **24h stress-tested custom workstations**.
-- `get_availability` — Consulting capacity alongside **Irving Computer & Tech Support** operating hours, holiday schedule, and primary `$0`-travel ZIP codes (`75038`, `75039`, `75060`, `75061`, `75062`, `75063`).
+- `get_track_record` — Engineering track record across **DaedalusX64** (`Core Contributor (Shinydude100)`), **170-endpoint 24/7 commercial display & Linux kiosk fleet lifecycle**, **daca.me**, and **custom workstations**.
+- `get_availability` — Consulting capacity plus **Irving Computer & Tech Support** regular hours, holiday schedule, and primary `$0`-travel ZIPs.
 - `get_case_study` — Detailed engineering deep dive by `project_name` (`DaedalusX64`, `Zero-Trust`, `daca.me`, or `Workstations`).
 
-### Live D1 & Calendar Transactional Tools
+### Live D1 & Calendar Transactional Tools (Anonymous, Rate-Limited)
 
-- `check_irving_support_slots` — Queries live `daca-crm` D1 `appointments` + `blackout_dates` (seeded with verified Dec 2026 / Jan 2027 GBP holiday hours) in `America/Chicago` across up to 14 days and returns concrete `slot_id`s (`IRV-YYYY-MM-DDTHH:MM`).
-- `estimate_irving_repair_quote` — Computes flat-rate labor (`$49`–`$149`), locked ZIP travel zones (`$0` Irving/Las Colinas/Valley Ranch, `+$20` extended DFW, `$49` remote fallback for out-of-area ZIPs), and optional `+$30` same-day priority while programmatically rejecting physical/forensic data recovery and Irving ISD institutional inquiries.
-- `create_booking_request` — Enforces Zod input validation, SHA-256 hashed per-IP rate limiting, and server-side slot/boundary re-validation; inserts a `PENDING` hold into D1 `appointments`, triggers `env.CALENDAR_WEBHOOK_URL`, and returns an unguessable 128-bit Web Crypto `booking_handle` (`bh_<32-hex>`).
-- `check_booking_status` — Returns sanitized appointment status, time window (`America/Chicago`), and service summary by `booking_handle` with zero customer PII exposure and zero sequential ID enumeration.
+- `check_irving_support_slots` — Queries live `daca-crm` D1 `appointments` + `blackout_dates` in `America/Chicago` (up to 14 days) and returns concrete `IRV-YYYY-MM-DDTHH:MM` `slot_id`s.
+- `estimate_irving_repair_quote` — Computes flat-rate labor (`$49`–`$149`), ZIP travel fees (`$0` primary, `+$20` extended DFW, `$49` remote fallback), and `+$30` priority while rejecting physical/forensic data recovery and Irving ISD requests.
+- `create_booking_request` — Validates inputs, boundaries, and live D1 slot availability; inserts a `PENDING` hold, fires `env.CALENDAR_WEBHOOK_URL`, and returns an opaque 128-bit Web Crypto `booking_handle` (`bh_<32-hex>`).
+- `check_booking_status` — Returns sanitized appointment status and `America/Chicago` window by `booking_handle` with zero customer PII exposure.
 
-### SSRF-Hardened Consulting Diagnostic Tool
+### SSRF-Hardened Proof-of-Work Diagnostic Tool (Anonymous, Rate-Limited)
 
-- `audit_agentic_readiness` — Live proof-of-work audit demonstrating Hugo Luna's `$5,000–$10,000` Agentic Web & Security Engineering offering against any prospect domain. Enforces HTTPS-only targets, rejects custom ports/userinfo, blocks loopback, RFC 1918, link-local (`169.254.0.0/16`, `fe80::/10`), IPv6 ULA (`fc00::/7`), CGNAT (`100.64.0.0/10`), and cloud metadata IPs (both literal and via DNS-over-HTTPS resolution), caps redirects at 3 hops (re-validating every hop), caps each fetch at 3.5s and 256 KB, and returns a 100-point JSON scorecard (`score`, `passed_checks`, `missing_surfaces`, `security_findings`, `recommended_consulting_tier`).
+- `audit_agentic_readiness` — Audits any prospect HTTPS domain across `robots.txt`, `sitemap.xml`, `/llms.txt`, `/.well-known/*`, JSON-LD, `Accept: text/markdown`, and `CSP`/`HSTS`/`COOP`/`X-Content-Type-Options` with multi-layer SSRF + DNS-over-HTTPS + 3-hop manual redirect defenses.
 
-## Additive D1 Migrations (`daca-crm`)
+### Private Admin CRM Tier (Cloudflare Zero Trust RS256 JWT Gated)
 
-All migrations in `migrations/` are strictly additive (`CREATE TABLE IF NOT EXISTS` / `INSERT OR IGNORE`) and never drop or alter existing `clients` or `appointments` columns:
-
-```bash
-# Local SQLite D1 development
-npx wrangler d1 migrations apply daca-crm --local
-
-# Production Cloudflare D1
-npx wrangler d1 migrations apply daca-crm --remote
-```
+- `list_pending_bookings` — Lists `daca-crm` bookings when authenticated via `Cf-Access-Jwt-Assertion` or `Authorization: Bearer <jwt>` verified against `https://<CF_ACCESS_TEAM_DOMAIN>/cdn-cgi/access/certs` and `CF_ACCESS_AUD`.
+- `update_booking_status` — Updates ticket status/paid amount in `daca-crm` behind Cloudflare Zero Trust RS256 JWT verification.
 
 ## Local Development & Verification
 
 ```bash
 npm install
+npx wrangler d1 migrations apply daca-crm --local
 npm run type-check
 npm test
 npm run dev

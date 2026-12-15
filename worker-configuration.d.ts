@@ -4,6 +4,8 @@ declare namespace Cloudflare {
 	interface Env {
 		DB: D1Database;
 		CALENDAR_WEBHOOK_URL?: string;
+		CF_ACCESS_TEAM_DOMAIN?: string;
+		CF_ACCESS_AUD?: string;
 		OAUTH_KV?: KVNamespace;
 		MCP_OBJECT: DurableObjectNamespace<import("./src/index").MyMCP>;
 		ASSETS?: Fetcher;
