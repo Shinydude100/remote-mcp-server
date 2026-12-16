@@ -1,5 +1,6 @@
 import { McpAgent } from "agents/mcp";
 import { createDacaMcpServer, handleStatelessMcpHttp } from "./mcp-server.js";
+import { handleWellKnownSearch } from "./search.js";
 
 /**
  * Dormant Durable Object export retained so Cloudflare Workers' existing `v1`
@@ -14,6 +15,11 @@ export class MyMCP extends McpAgent<Env> {
 export default {
 	async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
 		const url = new URL(request.url);
+
+		// Lightweight agent search over core daca.me routes (no external index/quota)
+		if (url.pathname === "/.well-known/search") {
+			return handleWellKnownSearch(request, url);
+		}
 
 		if (url.pathname === "/mcp") {
 			const cf = request.cf as Record<string, unknown> | undefined;
