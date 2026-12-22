@@ -33,6 +33,7 @@ describe("Phase 1 Single Source of Truth & Live GBP Parity (remote-mcp-server)",
 		expect(contact.sms).toBe("sms:+19724457413");
 		expect(contact.languages_iso).toEqual(["en", "es"]);
 		expect(contact.timezone).toBe("America/Chicago");
+		expect(contact.hours).toContain("6:30 PM – 8:00 PM");
 		expect(contact.hours).toContain("Sat 10:00 AM – 6:00 PM");
 		expect(contact.not_affiliated_with).toContain("Irving ISD");
 		expect(contact.holiday_schedule).toEqual(
@@ -44,7 +45,7 @@ describe("Phase 1 Single Source of Truth & Live GBP Parity (remote-mcp-server)",
 				expect.objectContaining({
 					date: "2027-01-18",
 					closed: false,
-					opens: "09:00",
+					opens: "18:30",
 					closes: "20:00",
 				}),
 			]),
@@ -97,7 +98,7 @@ describe("Phase 1 Single Source of Truth & Live GBP Parity (remote-mcp-server)",
 		);
 	});
 
-	it("cleans DaedalusX64, Cloudflare Pages, and anonymized 170-endpoint 24/7 fleet facts across get_track_record, get_case_study, and get_agentic_status", () => {
+	it("cleans DaedalusX64, Cloudflare Pages, and de-identified 24/7 fleet facts across get_track_record, get_case_study, and get_agentic_status", () => {
 		const status = buildAgenticStatusPayload();
 		expect(status.hosting_stack).toContain("Cloudflare Pages (GitHub integration)");
 
@@ -120,6 +121,14 @@ describe("Phase 1 Single Source of Truth & Live GBP Parity (remote-mcp-server)",
 		expect(serialized).not.toMatch(/\bBGP\b/);
 		expect(serialized).not.toMatch(/99\.992/);
 		expect(serialized).not.toMatch(/1\.42\s*s/i);
+		expect(serialized).not.toMatch(/\b170\b/);
+		expect(serialized).not.toMatch(/Ubuntu\s+(?:Linux\s+)?24\.04/i);
+		expect(serialized).not.toMatch(/Beetronics/i);
+		expect(serialized).not.toMatch(/Microsoft Surface/i);
+		expect(serialized).not.toMatch(/Intel Atom/i);
+		expect(serialized).not.toMatch(/Samsung Galaxy Tab A9/i);
+		expect(serialized).not.toMatch(/Air-Gapped Windows 11/i);
+		expect(serialized).not.toMatch(/9:00 AM\s*[–-]\s*8:00 PM/);
 
 		const daedalus = buildCaseStudyPayload("daedalusx64");
 		expect(daedalus.found).toBe(true);
@@ -132,11 +141,10 @@ describe("Phase 1 Single Source of Truth & Live GBP Parity (remote-mcp-server)",
 		const fleet = buildCaseStudyPayload("Zero-Trust");
 		expect(fleet.found).toBe(true);
 		if (fleet.found) {
-			expect(fleet.study.description).toContain("170 commercial display and kiosk endpoints");
-			expect(JSON.stringify(fleet.study)).toContain("Beetronics");
-			expect(JSON.stringify(fleet.study)).toContain("Ubuntu Linux 24.04 LTS");
+			expect(fleet.study.description).toContain("multi-site commercial display and endpoint fleets");
+			expect(JSON.stringify(fleet.study)).toContain("Hardened Linux LTS");
 			expect(JSON.stringify(fleet.study)).toContain("air-gapped");
-			expect(fleet.study.impact).toContain("99%+");
+			expect(fleet.study.impact).toContain("24/7 operational uptime");
 		}
 
 		const missing = buildCaseStudyPayload("UnknownProject");

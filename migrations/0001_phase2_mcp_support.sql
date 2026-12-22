@@ -54,7 +54,7 @@ VALUES
 	('2026-12-25', 1, NULL, NULL, NULL, 'Christmas Day (Closed)', 'GBP_VERIFIED'),
 	('2026-12-31', 1, NULL, NULL, NULL, 'New Year''s Eve (Closed)', 'GBP_VERIFIED'),
 	('2027-01-01', 1, NULL, NULL, NULL, 'New Year''s Day (Closed)', 'GBP_VERIFIED'),
-	('2027-01-18', 0, '09:00', '20:00', '["18:30","19:15","20:00"]', 'Martin Luther King Jr. Day (Open 9:00 AM – 8:00 PM)', 'GBP_VERIFIED');
+	('2027-01-18', 0, '18:30', '20:00', '["18:30","19:15","20:00"]', 'Martin Luther King Jr. Day (Evening appointments: 6:30 / 7:15 / 8:00 PM)', 'GBP_VERIFIED');
 
 -- 3. Additive Opaque Booking Handle Table (Zero PII & Zero Sequential ID Enumeration)
 CREATE TABLE IF NOT EXISTS mcp_booking_handles (

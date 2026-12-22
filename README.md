@@ -5,7 +5,7 @@ Production Cloudflare Worker (`v2.0.0`) serving the stateless Streamable HTTP Mo
 ## Architecture & Protocol Highlights
 
 - **Stateless Streamable HTTP (`src/mcp-server.ts` & `src/index.ts`):** Executes per-request stateless `WebStandardStreamableHTTPServerTransport` (`sessionIdGenerator: undefined`, `enableJsonResponse: true`) directly at the Cloudflare Worker edge with zero session-state lock-in and formal `outputSchema`, `structuredContent`, and tool `annotations` (`readOnlyHint`, `idempotentHint`, `destructiveHint`, `openWorldHint`) on every tool.
-- **Single Source of Truth (`src/data/canonical.ts`):** Aligned 1:1 with **Irving Computer & Tech Support**'s live Google Business Profile (regular hours `Mon–Fri 9:00 AM – 8:00 PM`, `Sat–Sun 10:00 AM – 6:00 PM` `America/Chicago`, verified Dec 2026 / Jan 2027 holiday overrides, flat-rate pricing, `$0`-travel Irving/Las Colinas/Valley Ranch ZIPs `75038`–`75063`, cached GBP social proof, explicit **Irving ISD** disambiguation, and hard physical/forensic data recovery exclusions).
+- **Single Source of Truth (`src/data/canonical.ts`):** Aligned 1:1 with **Irving Computer & Tech Support**'s live Google Business Profile (regular hours `Mon–Fri 6:30 PM – 8:00 PM` evening appointments `6:30 / 7:15 / 8:00 PM`, `Sat–Sun 10:00 AM – 6:00 PM` `America/Chicago`, verified Dec 2026 / Jan 2027 holiday overrides, flat-rate pricing, `$0`-travel Irving/Las Colinas/Valley Ranch ZIPs `75038`–`75063`, cached GBP social proof, explicit **Irving ISD** disambiguation, and hard physical/forensic data recovery exclusions).
 - **W3C `traceparent` Zero-PII Observability (`src/tools/phase4.ts`):** Propagates W3C Trace Context (`00-<trace-id>-<span-id>-<flags>`) and logs structured edge request telemetry (`rpc_method`, `primitive_target`, `duration_ms`, `colo`) without ever logging customer arguments, contact details, ZIP codes, IPs, or booking handles.
 
 ## MCP Resources (`daca://...`)
@@ -13,7 +13,7 @@ Production Cloudflare Worker (`v2.0.0`) serving the stateless Streamable HTTP Mo
 - `daca://llms.txt` (`text/plain`) — Canonical `llmstxt.org` discovery briefing with cache metadata.
 - `daca://portfolio.md` (`text/markdown`) — Hugo Luna's systems & security architecture portfolio.
 - `daca://scripts/win_maintenance_routine.ps1` (`text/x-powershell`) — Production 6-stage Windows BSOD & DISM/SFC recovery PowerShell routine.
-- `daca://case-studies/{project_id}` (`application/json` template + enumerated list) — Deep dives for `DaedalusX64`, `Zero-Trust` (170-endpoint 24/7 display/kiosk fleet), `daca.me`, and `Workstations`.
+- `daca://case-studies/{project_id}` (`application/json` template + enumerated list) — Deep dives for `DaedalusX64`, `Zero-Trust` (24/7 commercial display & endpoint fleet), `daca.me`, and `Workstations`.
 
 ## MCP Prompts
 
@@ -29,7 +29,7 @@ Production Cloudflare Worker (`v2.0.0`) serving the stateless Streamable HTTP Mo
 - `get_contact` — Canonical contact channels, `(972) 445-7413` / `sms:+19724457413`, `en`/`es`, GBP hours/holidays, Google Maps (`https://maps.app.goo.gl/od8rUAnA3K1s3oxe7`), and cached GBP social proof.
 - `get_llms_txt` — Fetches live `https://daca.me/llms.txt` with `AbortController` timeout protection.
 - `get_portfolio` — Fetches live `https://daca.me/portfolio.md` with `AbortController` timeout protection.
-- `get_track_record` — Engineering track record across **DaedalusX64** (`Core Contributor (Shinydude100)`), **170-endpoint 24/7 commercial display & Linux kiosk fleet lifecycle**, **daca.me**, and **custom workstations**.
+- `get_track_record` — Engineering track record across **DaedalusX64** (`Core Contributor (Shinydude100)`), **24/7 commercial display & hardened Linux endpoint fleet lifecycle**, **daca.me**, and **custom workstations**.
 - `get_availability` — Consulting capacity plus **Irving Computer & Tech Support** regular hours, holiday schedule, and primary `$0`-travel ZIPs.
 - `get_case_study` — Detailed engineering deep dive by `project_name` (`DaedalusX64`, `Zero-Trust`, `daca.me`, or `Workstations`).
 
