@@ -84,7 +84,6 @@ export function buildContactPayload() {
 		support_url: CANONICAL_GBP.canonical_url,
 		booking_url: CANONICAL_GBP.booking_url,
 		quote_estimator_url: CANONICAL_GBP.quote_estimator_url,
-		resume_url: CANONICAL_IDENTITY.resume_url,
 		github: CANONICAL_IDENTITY.github,
 		linkedin: CANONICAL_IDENTITY.linkedin,
 		google_maps: CANONICAL_GBP.google_maps_url,

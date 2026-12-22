@@ -29,6 +29,8 @@ describe("Phase 1 Single Source of Truth & Live GBP Parity (remote-mcp-server)",
 		expect(contact.support_url).toBe("https://daca.me/support/");
 		expect(contact.booking_url).toBe("https://daca.me/support/#book");
 		expect(contact.quote_estimator_url).toBe("https://daca.me/support/#quote-estimator");
+		expect("resume_url" in contact).toBe(false);
+		expect(JSON.stringify(contact)).not.toMatch(/Resume.*\.pdf/i);
 		expect(contact.phone_display).toBe("(972) 445-7413");
 		expect(contact.sms).toBe("sms:+19724457413");
 		expect(contact.languages_iso).toEqual(["en", "es"]);
