@@ -17,8 +17,8 @@ export const SEARCH_ENTRIES: readonly SearchEntry[] = [
 		title: "Hugo Luna — Systems & Security Architect",
 		url: "https://daca.me/",
 		summary:
-			"24/7 commercial display & Linux kiosk fleets (170+ endpoints), Zero Trust endpoint hardening, custom workstations, and Cloudflare Edge/MCP architecture.",
-		keywords: ["portfolio", "consulting", "fleet", "security", "linux", "ubuntu", "cloudflare"],
+			"24/7 commercial display & hardened Linux endpoint fleets, Zero Trust endpoint hardening, custom workstations, and Cloudflare Edge/MCP architecture.",
+		keywords: ["portfolio", "consulting", "fleet", "security", "linux", "cloudflare"],
 	},
 	{
 		title: "Irving Computer & Tech Support",

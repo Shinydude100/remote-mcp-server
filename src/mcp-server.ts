@@ -126,7 +126,7 @@ export function createDacaMcpServer(deps: DacaMcpDependencies = {}): McpServer {
 		{
 			title: "Hugo Luna Engineering Case Studies (daca://case-studies/{project_id})",
 			description:
-				"Canonical JSON engineering deep dives for DaedalusX64, Zero-Trust (170-endpoint 24/7 display/kiosk fleet), daca.me, and Workstations.",
+				"Canonical JSON engineering deep dives for DaedalusX64, Zero-Trust (24/7 commercial display & endpoint fleet), daca.me, and Workstations.",
 			mimeType: "application/json",
 			_meta: {
 				cacheControl: "public, max-age=3600",
@@ -356,7 +356,7 @@ export function createDacaMcpServer(deps: DacaMcpDependencies = {}): McpServer {
 		{
 			title: "Get Engineering Track Record",
 			description:
-				"Returns Hugo Luna's engineering track record across DaedalusX64 (Core Contributor), 170-endpoint 24/7 display/kiosk fleet lifecycle, daca.me on Cloudflare Pages + Workers, and custom workstations",
+				"Returns Hugo Luna's engineering track record across DaedalusX64 (Core Contributor), 24/7 commercial display & endpoint fleet lifecycle, daca.me on Cloudflare Pages + Workers, and custom workstations",
 			inputSchema: {},
 			outputSchema: {
 				architect: z.string(),

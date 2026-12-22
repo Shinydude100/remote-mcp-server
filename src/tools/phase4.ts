@@ -179,7 +179,7 @@ export const DACA_STATIC_RESOURCES = [
 		uri: "daca://portfolio.md",
 		title: "Hugo Luna Systems & Security Portfolio (/portfolio.md)",
 		description:
-			"Pure Markdown engineering portfolio covering 170-endpoint 24/7 commercial display/kiosk lifecycle, DaedalusX64 PSP GU combiners, custom workstations, and Cloudflare Pages/Workers.",
+			"Pure Markdown engineering portfolio covering 24/7 commercial display and endpoint fleet lifecycle, DaedalusX64 PSP GU combiners, custom workstations, and Cloudflare Pages/Workers.",
 		mimeType: "text/markdown",
 		upstreamUrl: "https://daca.me/portfolio.md",
 		cacheControl: "public, max-age=300",

@@ -101,13 +101,13 @@ export const CANONICAL_GBP = {
 		},
 	},
 	regular_hours_summary:
-		"Mon–Fri 9:00 AM – 8:00 PM | Sat 10:00 AM – 6:00 PM | Sun 10:00 AM – 6:00 PM (America/Chicago)",
+		"Mon–Fri 6:30 PM – 8:00 PM (evening appointments: 6:30 / 7:15 / 8:00 PM) | Sat 10:00 AM – 6:00 PM | Sun 10:00 AM – 6:00 PM (America/Chicago)",
 	regular_hours: [
 		{
 			days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-			opens: "09:00",
+			opens: "18:30",
 			closes: "20:00",
-			display: "Mon–Fri 9:00 AM – 8:00 PM",
+			display: "Mon–Fri 6:30 PM – 8:00 PM (evening appointments: 6:30 / 7:15 / 8:00 PM)",
 		},
 		{
 			days: ["Saturday"],
@@ -154,9 +154,9 @@ export const CANONICAL_GBP = {
 		{
 			date: "2027-01-18",
 			closed: false,
-			opens: "09:00",
+			opens: "18:30",
 			closes: "20:00",
-			label: "Martin Luther King Jr. Day (Open 9:00 AM – 8:00 PM)",
+			label: "Martin Luther King Jr. Day (Evening appointments: 6:30 / 7:15 / 8:00 PM)",
 		},
 	] as const satisfies readonly HolidayScheduleOverride[],
 	service_boundary:
@@ -607,23 +607,23 @@ export const CANONICAL_CASE_STUDIES: readonly CaseStudyRecord[] = [
 	{
 		id: "Zero-Trust",
 		aliases: ["zero-trust", "fleet", "fleet-lifecycle", "kiosk", "commercial-display-fleet"],
-		name: "170-Endpoint 24/7 Commercial Display & Kiosk Fleet Lifecycle",
+		name: "24/7 Commercial Display & Endpoint Fleet Lifecycle",
 		role: "Systems & Infrastructure Specialist",
-		period: "Ongoing (DFW Public Venue)",
+		period: "Ongoing",
 		description:
-			"Manage hardware lifecycle, OS hardening, and continuous 24/7 playback reliability across 170 commercial display and kiosk endpoints at a high-traffic DFW public venue under strict replacement-on-failure budget constraints.",
+			"Manage hardware lifecycle, OS hardening, and continuous 24/7 playback reliability across multi-site commercial display and endpoint fleets under strict replacement-on-failure budget constraints.",
 		key_technical_work: [
-			"Standardized 24/7 display replacements onto industrial Beetronics commercial screens running high-endurance continuous USB media loops",
-			"Extended hardware lifespan of software-EOL Windows 10 Microsoft Surface tablets and 2019 Intel Atom PC sticks by migrating them to hardened Ubuntu Linux 24.04 LTS kiosk environments",
-			"Operated remaining Windows 11 Intel Atom PC sticks strictly offline and air-gapped with zero internet exposure while proactively retiring swollen-battery tablet hazards",
-			"Maintained locked-down Samsung Galaxy Tab A9 Android touchscreen kiosks running continuous VLC playback loops until scheduled hardware end-of-life",
+			"Standardized 24/7 display replacements onto industrial commercial screens running high-endurance continuous local media loops",
+			"Extended hardware lifespan of end-of-life legacy x86 and tablet endpoints by migrating them to hardened Linux LTS environments",
+			"Isolated legacy offline endpoints on strictly air-gapped segments with zero internet exposure while proactively retiring swollen-battery hardware hazards",
+			"Maintained locked-down touchscreen media endpoints running continuous playback loops through scheduled hardware end-of-life",
 		],
-		impact: "Sustained 99%+ year-round 24/7 operational uptime (169–170 endpoints active daily across a 365-day public schedule) while eliminating unsupported-OS exposure without unbudgeted capital spend",
+		impact: "Sustained high year-round 24/7 operational uptime while eliminating unsupported-OS exposure without unbudgeted capital spend",
 		technologies: [
-			"Ubuntu Linux 24.04 LTS",
-			"Air-Gapped Windows 11",
-			"Beetronics 24/7 Commercial Displays",
-			"Android Kiosk Lockdown & VLC",
+			"Hardened Linux LTS",
+			"Air-Gapped Endpoint Isolation",
+			"24/7 Commercial Displays",
+			"Kiosk Lockdown & Media Playback",
 			"Hardware Lifecycle & Safety Triage",
 		],
 	},
