@@ -260,7 +260,6 @@ export function createDacaMcpServer(deps: DacaMcpDependencies = {}): McpServer {
 				support_url: z.string(),
 				booking_url: z.string(),
 				quote_estimator_url: z.string(),
-				resume_url: z.string(),
 				github: z.string(),
 				linkedin: z.string(),
 				google_maps: z.string(),

@@ -63,7 +63,6 @@ export const CANONICAL_IDENTITY = {
 	email: "hugo.luna.sec@gmail.com",
 	github: "https://github.com/Shinydude100",
 	linkedin: "https://www.linkedin.com/in/hugoaluna",
-	resume_url: "https://daca.me/Hugo%20Luna%20Resume%202027.pdf",
 	hosting_stack: "Cloudflare Pages (GitHub integration) + Cloudflare Workers + Cloudflare D1",
 } as const;
 
