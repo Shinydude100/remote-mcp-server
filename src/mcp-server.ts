@@ -782,7 +782,7 @@ export function createDacaMcpServer(deps: DacaMcpDependencies = {}): McpServer {
 
 const STATELESS_MCP_CORS_HEADERS: Record<string, string> = {
 	"Access-Control-Allow-Origin": "*",
-	"Access-Control-Allow-Methods": "GET, POST, DELETE, OPTIONS",
+	"Access-Control-Allow-Methods": "POST, OPTIONS",
 	"Access-Control-Allow-Headers":
 		"Content-Type, Accept, Authorization, Cf-Access-Jwt-Assertion, traceparent, mcp-session-id, MCP-Protocol-Version",
 	"Access-Control-Expose-Headers": "traceparent, mcp-session-id",
@@ -815,6 +815,47 @@ export async function handleStatelessMcpHttp(
 				traceparent: trace.traceparent,
 			},
 		});
+	}
+
+	if (request.method !== "POST") {
+		const finalResponse = new Response(
+			JSON.stringify({
+				jsonrpc: "2.0",
+				error: {
+					code: -32000,
+					message:
+						"Method Not Allowed: Stateless MCP endpoint accepts POST and OPTIONS only.",
+				},
+				id: null,
+			}),
+			{
+				status: 405,
+				headers: {
+					...STATELESS_MCP_CORS_HEADERS,
+					"Content-Type": "application/json; charset=utf-8",
+					Allow: "POST, OPTIONS",
+					traceparent: trace.traceparent,
+				},
+			},
+		);
+
+		const logEvent = buildZeroPiiLogEvent({
+			trace,
+			httpMethod: request.method,
+			rpcSummary: { rpcMethod: "method_not_allowed", primitiveTarget: null },
+			statusCode: 405,
+			durationMs: performance.now() - startMs,
+			colo: options?.colo,
+			now: deps.now,
+		});
+
+		if (options?.onLog) {
+			options.onLog(logEvent);
+		} else {
+			console.log(JSON.stringify(logEvent));
+		}
+
+		return finalResponse;
 	}
 
 	let rawBodyForSummary: string | null = null;
