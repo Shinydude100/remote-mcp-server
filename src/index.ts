@@ -1,4 +1,5 @@
 import { McpAgent } from "agents/mcp";
+import { handleBeaconRequest } from "./beacon.js";
 import { handleContactRequest } from "./contact.js";
 import { createDacaMcpServer, handleStatelessMcpHttp } from "./mcp-server.js";
 import { handleWellKnownSearch } from "./search.js";
@@ -20,6 +21,11 @@ export default {
 		// Lightweight agent search over core daca.me routes (no external index/quota)
 		if (url.pathname === "/.well-known/search") {
 			return handleWellKnownSearch(request, url);
+		}
+
+		// Privacy-first zero-PII daily edge hit aggregation backed by daca-crm D1
+		if (url.pathname === "/api/beacon" || url.pathname === "/api/beacon/") {
+			return handleBeaconRequest(request, env, ctx);
 		}
 
 		// B2B consulting & hiring contact intake backed by shared daca-crm D1 binding
