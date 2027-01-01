@@ -40,6 +40,7 @@ DO UPDATE SET count = count + 1`;
 
 export interface BeaconEnv {
 	DB?: D1Database;
+	BEACON_LIMITER?: RateLimit;
 }
 
 export interface BeaconOptions {
@@ -189,6 +190,25 @@ async function readBoundedText(request: Request, maxBytes: number): Promise<stri
 	return new TextDecoder().decode(merged);
 }
 
+/**
+ * Derive a transient rate-limit key from CF-Connecting-IP. IPv6 collapses to its /64
+ * prefix; IPv4 is kept as-is. The key is never stored or logged.
+ */
+export function normalizeRateLimitKey(ip: string | null | undefined): string {
+	const value = (ip ?? "").trim().toLowerCase();
+	if (!value) return "beacon:anonymous";
+	if (!value.includes(":") || value.includes(".")) return `beacon:${value}`;
+	const [head, tail = ""] = value.split("::", 2);
+	const headParts = head ? head.split(":") : [];
+	const tailParts = value.includes("::") && tail ? tail.split(":") : [];
+	const missing = Math.max(0, 8 - headParts.length - tailParts.length);
+	const groups = value.includes("::")
+		? [...headParts, ...Array<string>(missing).fill("0"), ...tailParts]
+		: headParts;
+	const prefix = groups.slice(0, 4).map((g) => g.replace(/^0+/, "") || "0");
+	return `beacon:${prefix.join(":")}::/64`;
+}
+
 export async function handleBeaconRequest(
 	request: Request,
 	env: BeaconEnv = {},
@@ -215,6 +235,25 @@ export async function handleBeaconRequest(
 				}),
 			},
 		);
+	}
+
+	if (env.BEACON_LIMITER) {
+		let allowed = true;
+		try {
+			const key = normalizeRateLimitKey(request.headers.get("cf-connecting-ip"));
+			allowed = (await env.BEACON_LIMITER.limit({ key })).success;
+		} catch {
+			allowed = true; // fail open: limiter outage must not drop analytics or error
+		}
+		if (!allowed) {
+			return new Response(JSON.stringify({ error: "Too many requests" }), {
+				status: 429,
+				headers: buildBeaconHeaders({
+					"Retry-After": "60",
+					"Content-Type": "application/json; charset=utf-8",
+				}),
+			});
+		}
 	}
 
 	const rawText = await readBoundedText(request, MAX_BODY_BYTES);
